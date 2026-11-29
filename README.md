@@ -1,8 +1,26 @@
 # LinkVault
 
-A local-first vault that saves web pages as readable offline files and links highlights, notes and pages together with backlinks — so your reading becomes a connected knowledge base instead of a URL list.
+**A local-first vault that saves web pages as readable offline files and links highlights, notes and pages together with backlinks — so your reading becomes a connected knowledge base instead of a URL list.**
 
-Everything lives in a plain folder on your machine (no accounts, no paid services).
+![LinkVault desktop](docs/screenshots/desktop.png)
+
+![LinkVault mobile](docs/screenshots/mobile.png)
+
+Everything lives in a plain folder on your machine — no accounts, no paid services, no cloud.
+
+## Why LinkVault?
+
+Bookmark managers store URLs; LinkVault keeps the page, the context and the connections.
+
+| Tool | What it does | What it misses |
+| --- | --- | --- |
+| JonasCz/save-for-offline | Saves pages offline | Title-only search, no notes or backlinks |
+| paulkoegel/redux-offline-docs | Offline docs export | Single-format PDF/ePub, no interactivity |
+| ernesto-elsaesser/OfflineWebView | Single-page archive | No organization or linking |
+| nicohaenggi/SafariBooks-Downloader | One-off ePub download | No notes or backlinks |
+| KrisYu/Octobook | GitBook reader | No personal notes/highlights |
+| IAmJordanX/Aizoban | Manga reader | Not a general web organizer |
+| **LinkVault** | Offline pages + highlights + notes + backlinks + search + export | — |
 
 ## Features
 
@@ -14,49 +32,41 @@ Everything lives in a plain folder on your machine (no accounts, no paid service
 - Tagging and collections for organizing saved pages
 - Dark/night reading mode for saved pages
 - Import/export of the whole vault as a portable folder
+- Local-only storage (plain files in a vault directory)
 
-## Requirements
+## Install & run
 
-- Node.js 20+ (developed on Node 22)
-- npm
-
-## Install & build
+Requirements: Node.js 20+ (developed on Node 22) and npm.
 
 ```bash
 npm install
 npm run build      # compiles TypeScript to dist/ and copies the UI assets
-npm test           # runs the vitest suite
+npm run ui         # build + start the local server
 ```
 
-## Run the web UI
-
-```bash
-npm run ui
-```
-
-This builds the project and starts the local server, then opens the UI at <http://localhost:4173/>.
+Then open <http://localhost:4173/>.
 
 Environment variables:
 
 - `VAULT_DIR` — vault directory (default: `./vault`)
 - `PORT` — port (default: `4173`)
 
-Example:
-
 ```bash
 VAULT_DIR=./my-vault PORT=8080 npm run ui
 ```
 
-The UI provides:
+The UI provides a **List** of saved pages (newest first), a **Reader** with night/dark mode (persisted, respects `prefers-color-scheme`), **Search** across titles/content/highlights/notes, and a **Graph** view of backlinks.
 
-- **List** — all saved pages, newest first
-- **Reader** — rendered offline page with night/dark mode toggle (persisted in localStorage, respects `prefers-color-scheme`)
-- **Search** — full-text search across titles, content, highlights and notes
-- **Graph** — backlink view of pages, highlights and notes
+## Tests
+
+```bash
+npm test           # vitest suite (uses temp dirs + fixtures, no network)
+npm run typecheck  # tsc --noEmit
+```
 
 ## CLI / core library
 
-The framework-agnostic core lives in `src/core/` and is exported from the package root (`dist/core/index.js`). Example usage:
+The framework-agnostic core lives in `src/core/` and is exported from the package root (`dist/core/index.js`).
 
 ```ts
 import {
@@ -101,19 +111,13 @@ The Manifest V3 extension in `extension/` saves the current page and searches th
 
 The popup reads the server URL from `chrome.storage.local` (set via the URL field), falling back to the `linkvault_server_url` value in `extension/manifest.json`, then to `http://localhost:4173`. The content script uses the same resolution order.
 
-The content script injects a save button on every page; the popup offers Save-this-page, live search and a recent-pages list.
-
 ## Obsidian plugin
 
 The plugin in `obsidian-plugin/` imports the same core package (compiled to CommonJS in `obsidian-plugin/vendor/core/`).
 
-Build it:
-
 ```bash
 npm run plugin:build
 ```
-
-Install:
 
 1. Copy `obsidian-plugin/` (including `vendor/core/`) into your vault's `.obsidian/plugins/linkvault/` directory.
 2. In Obsidian, enable **LinkVault** under Settings → Community plugins.
