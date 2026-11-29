@@ -9,7 +9,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "start": "node dist/server/server.js",
-    "ui": "npm run build && node dist/server/server.js"
+    "ui": "npm run build && node dist/server/server.js",
+    "plugin:build": "tsc -p tsconfig.plugin.json"
   },
   "keywords": [],
   "author": "",

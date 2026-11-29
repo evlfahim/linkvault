@@ -29,3 +29,6 @@ __pycache__/
 .env.*
 !.env.example
 .DS_Store
+
+# Obsidian plugin build output
+obsidian-plugin/vendor/
