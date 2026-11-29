@@ -58,19 +58,31 @@ export async function buildBacklinkIndex(vaultDir: string): Promise<BacklinkInde
     }
   }
 
-  // resolve mentions: [[pageId]] or [[title]]
+  // resolve mentions: [[pageId]], [[title]] (exact, case-insensitive),
+  // then partial title match (e.g. [[fixture]] matches "Fixture Article")
   const byTitle = new Map<string, string>();
   for (const p of pages.values()) byTitle.set(p.title.toLowerCase(), p.id);
+
+  const resolveMention = (raw: string): string[] => {
+    if (pages.has(raw)) return [raw];
+    const key = raw.toLowerCase();
+    const exact = byTitle.get(key);
+    if (exact) return [exact];
+    const partial: string[] = [];
+    for (const p of pages.values()) {
+      const t = p.title.toLowerCase();
+      if (t.includes(key) || key.includes(t)) {
+        if (!partial.includes(p.id)) partial.push(p.id);
+      }
+    }
+    return partial;
+  };
 
   for (const [pageId, list] of pageEntries) {
     const refs = new Set<string>();
     for (const e of list) {
       for (const raw of mentionsIn(e.text)) {
-        if (pages.has(raw)) refs.add(raw);
-        else {
-          const byT = byTitle.get(raw.toLowerCase());
-          if (byT) refs.add(byT);
-        }
+        for (const id of resolveMention(raw)) refs.add(id);
       }
     }
     pageMentions.set(pageId, [...refs]);

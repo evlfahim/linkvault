@@ -52,3 +52,14 @@ describe('backlink index', () => {
     expect(res.mentionedBy).toEqual([]);
   });
 });
+
+describe('fuzzy backlink matching', () => {
+  it('resolves partial title mentions', async () => {
+    await addPage('page-a', 'Fixture Article');
+    await addPage('page-b', 'Other');
+    await addNote(dir, 'page-b', 'See [[fixture]] for details');
+    const idx = await buildBacklinkIndex(dir);
+    expect(idx.pageMentions.get('page-b')).toContain('page-a');
+    expect(idx.backlinks.get('page-a')).toContain('page-b');
+  });
+});

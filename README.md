@@ -85,9 +85,11 @@ await importVault('./vault-backup', './vault-restored'); // round-trip restore
 vault/
   manifest.json      # vault version, id, timestamps
   pages/             # one <id>.html + <id>.json per saved page
-  notes/             # highlight/note entries per page
-  index/             # backlink index
+  notes/             # highlight/note entries per page (<pageId>.json)
+  index/             # collections.json (named collections of pages)
 ```
+
+Backlinks are **computed**, not stored: `buildBacklinkIndex()` scans `pages/` and `notes/` on demand and resolves `[[...]]` mentions (by page id, exact title, or partial title match).
 
 ## Browser extension
 
