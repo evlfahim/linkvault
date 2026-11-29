@@ -87,7 +87,9 @@ export function createVaultServer(vaultDir: string) {
           const { page } = await savePage(vaultDir, url);
           return sendJson(res, 201, page);
         } catch (err) {
-          return sendJson(res, 502, { error: err instanceof Error ? err.message : String(err) });
+          const msg = err instanceof Error ? err.message : String(err);
+          const status = /Unsupported content/.test(msg) ? 400 : 502;
+          return sendJson(res, status, { error: msg });
         }
       }
       const pageMatch = path.match(/^\/api\/pages\/([^/]+)$/);

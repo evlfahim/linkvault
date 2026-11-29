@@ -33,3 +33,32 @@ describe('savePage', () => {
     }
   });
 });
+
+describe('savePage content-type check', () => {
+  it('rejects non-HTML file endpoints with a clear error', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'linkvault-'));
+    try {
+      await initVault(dir);
+      const jsonFile = join(dir, 'data.json');
+      const { writeFile } = await import('node:fs/promises');
+      await writeFile(jsonFile, JSON.stringify({ hello: 'world' }));
+      await expect(savePage(dir, pathToFileURL(jsonFile).toString())).rejects.toThrow(/Unsupported content type/);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects non-HTML content without a content-type header', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'linkvault-'));
+    try {
+      await initVault(dir);
+      const txtFile = join(dir, 'data.txt');
+      const { writeFile } = await import('node:fs/promises');
+      await writeFile(txtFile, 'just plain text, no markup');
+      // .txt maps to application/txt -> rejected by content-type check
+      await expect(savePage(dir, pathToFileURL(txtFile).toString())).rejects.toThrow(/Unsupported content type/);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+});

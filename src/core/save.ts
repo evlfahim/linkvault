@@ -58,13 +58,29 @@ function extractMain(html: string): string {
   return stripNoise(picked).trim();
 }
 
-async function fetchText(url: string): Promise<string> {
+async function fetchText(url: string): Promise<{ text: string; contentType?: string }> {
   if (url.startsWith('file://')) {
-    return await readFile(fileURLToPath(url), 'utf8');
+    const p = fileURLToPath(url);
+    const ext = p.split('.').pop()?.toLowerCase();
+    const contentType = ext === 'html' || ext === 'htm' || ext === 'xhtml' ? 'text/html' : ext === 'txt' ? 'text/plain' : ext ? `application/${ext}` : undefined;
+    return { text: await readFile(p, 'utf8'), contentType };
   }
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Fetch failed: ${res.status} ${res.statusText}`);
-  return await res.text();
+  const contentType = res.headers.get('content-type')?.split(';')[0].trim().toLowerCase() || undefined;
+  return { text: await res.text(), contentType };
+}
+
+function assertHtml(contentType: string | undefined, text: string, url: string): void {
+  if (contentType) {
+    const ok = contentType === 'text/html' || contentType === 'application/xhtml+xml' || contentType.endsWith('+xml');
+    if (!ok) throw new Error(`Unsupported content type "${contentType}" for ${url}: expected an HTML page`);
+    return;
+  }
+  // No content-type: sniff for HTML markup
+  if (!/<\s*(html|body|article|main|div|p|h[1-6])[\s>]/i.test(text)) {
+    throw new Error(`Unsupported content for ${url}: expected an HTML page (no content-type header and no HTML markup found)`);
+  }
 }
 
 async function fetchBinary(url: string): Promise<{ data: Buffer; mime: string }> {
@@ -100,7 +116,8 @@ async function inlineImages(html: string, baseUrl: string): Promise<string> {
 }
 
 export async function savePage(vaultDir: string, url: string): Promise<SavePageResult> {
-  const html = await fetchText(url);
+  const { text: html, contentType } = await fetchText(url);
+  assertHtml(contentType, html, url);
   const title = extractTitle(html);
   const author = extractMeta(html, 'author');
   const description = extractMeta(html, 'description');
