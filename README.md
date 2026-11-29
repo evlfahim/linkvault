@@ -93,9 +93,11 @@ vault/
 
 The Manifest V3 extension in `extension/` saves the current page and searches the vault.
 
-1. Start the vault server (`npm run ui`) so the extension can reach `http://localhost:4173`.
+1. Start the vault server (`npm run ui`). The default URL is `http://localhost:4173`; if you use a different `PORT`, set the server URL in the popup (the URL field at the top) or edit `linkvault_server_url` in `extension/manifest.json`.
 2. Open `chrome://extensions` (or `edge://extensions`), enable **Developer mode**, click **Load unpacked** and select the `extension/` directory.
 3. Click the LinkVault toolbar button or the in-page **Save to LinkVault** button.
+
+The popup reads the server URL from `chrome.storage.local` (set via the URL field), falling back to the `linkvault_server_url` value in `extension/manifest.json`, then to `http://localhost:4173`. The content script uses the same resolution order.
 
 The content script injects a save button on every page; the popup offers Save-this-page, live search and a recent-pages list.
 

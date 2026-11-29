@@ -12,3 +12,6 @@ h1 { font-size: 16px; margin: 0; }
 footer { padding: 8px 14px 12px; border-top: 1px solid #232833; }
 footer a { color: #6ea8fe; font-size: 12px; text-decoration: none; }
 .empty { padding: 16px; text-align: center; color: #8b93a3; font-size: 13px; }
+#server-form { display: flex; gap: 6px; padding: 0 14px 8px; }
+#server-url { flex: 1; min-width: 0; padding: 6px 8px; border-radius: 6px; border: 1px solid #2a2f3a; background: #171a21; color: inherit; font-size: 11px; }
+#server-save { background: #232833; color: #e6e8ee; border: 1px solid #2a2f3a; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 11px; }

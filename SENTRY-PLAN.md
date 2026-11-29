@@ -44,6 +44,6 @@ Core logic (save, archive, search, backlinks, export) lives in a framework-agnos
 - [x] 12. Add Obsidian plugin wrapper: plugin entry importing core, command to save current URL and vault search
 - [x] 13. Write README with how to run locally, how to use the CLI/UI, and how to build the extension/plugin
 - [x] 14. Fix export.ts duplicate epub/mimetype write and make POST /api/pages/:id/entries, /tags return 404 for missing pages (and 400 for malformed JSON)
-- [ ] 15. Make the extension read the vault server URL from popup settings or a configurable env/manifest value instead of hardcoding localhost:4173
+- [x] 15. Make the extension read the vault server URL from popup settings or a configurable env/manifest value instead of hardcoding localhost:4173
 - [ ] 16. Add a content-type/HTML check in savePage with a clear error for non-HTML endpoints
 - [ ] 17. Correct the README vault layout (index/ stores collections.json; backlinks are computed) and consider fuzzy/partial backlink matching

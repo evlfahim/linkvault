@@ -1,8 +1,27 @@
-const SERVER = 'http://localhost:4173';
+const DEFAULT_SERVER = 'http://localhost:4173';
 const results = document.getElementById('results');
 const search = document.getElementById('search');
 const saveBtn = document.getElementById('save-btn');
 const openVault = document.getElementById('open-vault');
+const serverForm = document.getElementById('server-form');
+const serverUrl = document.getElementById('server-url');
+
+let SERVER = DEFAULT_SERVER;
+
+function manifestDefault() {
+  try {
+    const m = chrome.runtime.getManifest();
+    return (m && m.linkvault_server_url) || DEFAULT_SERVER;
+  } catch { return DEFAULT_SERVER; }
+}
+
+async function loadServerUrl() {
+  try {
+    const stored = await chrome.storage.local.get('serverUrl');
+    if (stored && stored.serverUrl) return stored.serverUrl.replace(/\/+$/, '');
+  } catch { /* fall through */ }
+  return manifestDefault().replace(/\/+$/, '');
+}
 
 async function api(path, opts) {
   const res = await fetch(`${SERVER}${path}`, opts);
@@ -42,7 +61,7 @@ async function load() {
       render(pages.slice(0, 20), 'Vault is empty — save a page first');
     }
   } catch {
-    render([], 'LinkVault server not running — start it with: npm run ui');
+    render([], `LinkVault server not running at ${SERVER} — start it with: npm run ui`);
   }
 }
 
@@ -68,4 +87,22 @@ saveBtn.addEventListener('click', async () => {
 });
 
 openVault.addEventListener('click', (e) => { e.preventDefault(); chrome.tabs.create({ url: SERVER }); });
-load();
+
+serverForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const url = serverUrl.value.trim().replace(/\/+$/, '');
+  if (!url) return;
+  try {
+    await chrome.storage.local.set({ serverUrl: url });
+  } catch { /* ignore */ }
+  SERVER = url;
+  openVault.href = url;
+  await load();
+});
+
+(async () => {
+  SERVER = await loadServerUrl();
+  serverUrl.value = SERVER;
+  openVault.href = SERVER;
+  await load();
+})();

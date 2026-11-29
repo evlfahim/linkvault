@@ -3,17 +3,30 @@
   "name": "LinkVault",
   "version": "0.1.0",
   "description": "Save web pages to a local LinkVault vault with highlights, notes and backlinks.",
-  "permissions": ["activeTab", "scripting", "storage"],
-  "host_permissions": ["http://localhost:4173/*", "http://127.0.0.1:4173/*"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
   "action": {
     "default_title": "LinkVault",
     "default_popup": "popup.html"
   },
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["content.js"],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "linkvault_server_url": "http://localhost:4173"
 }
