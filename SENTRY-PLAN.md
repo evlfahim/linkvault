@@ -30,7 +30,7 @@ TypeScript/Node (core library) + plain web UI (vanilla TS, no build-heavy framew
 Core logic (save, archive, search, backlinks, export) lives in a framework-agnostic TypeScript package with no DOM dependency; wrap it as a browser extension (content script + popup) or an Obsidian plugin by importing the core and rendering a small UI, keeping the vault format identical.
 
 ## Steps
-- [ ] 1. Set up npm project with TypeScript, vitest and a src/core directory; add a failing test for vault init and run it
+- [x] 1. Set up npm project with TypeScript, vitest and a src/core directory; add a failing test for vault init and run it
 - [ ] 2. Implement vault init: create vault directory structure (pages/, notes/, index) and a manifest file; test that init is idempotent
 - [ ] 3. Implement page saving: fetch URL, extract readable HTML + assets, write self-contained page file and metadata; test with a local fixture page
 - [ ] 4. Implement highlights and notes: store highlight/note entries linked to a page id; test add/list/delete
