@@ -170,7 +170,6 @@ ${spineItems}
 `;
   await writeFile(join(epubDir, 'content.opf'), opf, 'utf8');
   files.push(join(epubDir, 'content.opf'));
-  await writeFile(join(epubDir, 'mimetype'), 'application/epub+zip', 'utf8');
   files.push(join(epubDir, 'mimetype'));
 
   // PDF-ready index

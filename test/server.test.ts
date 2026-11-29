@@ -79,3 +79,34 @@ describe('vault server', () => {
     expect(Array.isArray(data.edges)).toBe(true);
   });
 });
+
+describe('vault server error handling', () => {
+  it('returns 404 for entries on missing page', async () => {
+    const res = await fetch(`${base}/api/pages/nope/entries`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'hi' }),
+    });
+    expect(res.status).toBe(404);
+  });
+
+  it('returns 404 for tags on missing page', async () => {
+    const res = await fetch(`${base}/api/pages/nope/tags`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tags: ['x'] }),
+    });
+    expect(res.status).toBe(404);
+  });
+
+  it('returns 400 for malformed JSON on POST /api/pages', async () => {
+    const res = await fetch(`${base}/api/pages`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: '{oops',
+    });
+    expect(res.status).toBe(400);
+  });
+
+  it('returns 400 for malformed JSON on entries', async () => {
+    const pages = await (await fetch(`${base}/api/pages`)).json() as any[];
+    const res = await fetch(`${base}/api/pages/${pages[0].id}/entries`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: 'not json',
+    });
+    expect(res.status).toBe(400);
+  });
+});

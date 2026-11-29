@@ -40,6 +40,20 @@ async function readBody(req: IncomingMessage): Promise<string> {
   return data;
 }
 
+async function pageExists(vaultDir: string, id: string): Promise<boolean> {
+  const pages = await listPages(vaultDir);
+  return pages.some(p => p.id === id);
+}
+
+async function parseJsonBody(req: IncomingMessage): Promise<{ ok: true; value: any } | { ok: false }> {
+  try {
+    const raw = await readBody(req);
+    return { ok: true, value: raw ? JSON.parse(raw) : {} };
+  } catch {
+    return { ok: false };
+  }
+}
+
 async function listPages(vaultDir: string): Promise<PageMetadata[]> {
   const pagesDir = join(vaultDir, 'pages');
   const out: PageMetadata[] = [];
@@ -64,7 +78,9 @@ export function createVaultServer(vaultDir: string) {
         return sendJson(res, 200, await listPages(vaultDir));
       }
       if (path === '/api/pages' && req.method === 'POST') {
-        const body = JSON.parse(await readBody(req) || '{}') as { url?: string };
+        const parsed = await parseJsonBody(req);
+        if (!parsed.ok) return sendJson(res, 400, { error: 'invalid JSON body' });
+        const body = parsed.value as { url?: string };
         const url = (body.url ?? '').trim();
         if (!url) return sendJson(res, 400, { error: 'url required' });
         try {
@@ -88,7 +104,10 @@ export function createVaultServer(vaultDir: string) {
       const entriesMatch = path.match(/^\/api\/pages\/([^/]+)\/entries$/);
       if (entriesMatch && req.method === 'POST') {
         const id = decodeURIComponent(entriesMatch[1]);
-        const body = JSON.parse(await readBody(req) || '{}') as { type?: string; text?: string };
+        if (!(await pageExists(vaultDir, id))) return sendJson(res, 404, { error: 'page not found' });
+        const parsed = await parseJsonBody(req);
+        if (!parsed.ok) return sendJson(res, 400, { error: 'invalid JSON body' });
+        const body = parsed.value as { type?: string; text?: string };
         const text = (body.text ?? '').trim();
         if (!text) return sendJson(res, 400, { error: 'text required' });
         const entry = body.type === 'highlight'
@@ -106,8 +125,12 @@ export function createVaultServer(vaultDir: string) {
       const tagsMatch = path.match(/^\/api\/pages\/([^/]+)\/tags$/);
       if (tagsMatch && req.method === 'POST') {
         const id = decodeURIComponent(tagsMatch[1]);
-        const body = JSON.parse(await readBody(req) || '{}') as { tags?: string[] };
-        const meta = await addTags(vaultDir, id, body.tags ?? []);
+        if (!(await pageExists(vaultDir, id))) return sendJson(res, 404, { error: 'page not found' });
+        const parsed = await parseJsonBody(req);
+        if (!parsed.ok) return sendJson(res, 400, { error: 'invalid JSON body' });
+        const body = parsed.value as { tags?: string[] };
+        if (!Array.isArray(body.tags)) return sendJson(res, 400, { error: 'tags must be an array' });
+        const meta = await addTags(vaultDir, id, body.tags);
         return sendJson(res, 200, meta);
       }
       if (path === '/api/search' && req.method === 'GET') {
