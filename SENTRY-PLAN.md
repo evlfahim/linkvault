@@ -42,4 +42,4 @@ Core logic (save, archive, search, backlinks, export) lives in a framework-agnos
 - [x] 10. Implement vault import/export as a portable folder; test round-trip
 - [x] 11. Add browser extension wrapper: content script to save current page, popup to search/open vault, using the same core package
 - [x] 12. Add Obsidian plugin wrapper: plugin entry importing core, command to save current URL and vault search
-- [ ] 13. Write README with how to run locally, how to use the CLI/UI, and how to build the extension/plugin
+- [x] 13. Write README with how to run locally, how to use the CLI/UI, and how to build the extension/plugin
