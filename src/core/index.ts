@@ -1,2 +1,3 @@
 export * from "./vault.js";
 export * from "./save.js";
+export * from "./notes.js";
