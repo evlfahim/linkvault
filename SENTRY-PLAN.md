@@ -32,7 +32,7 @@ Core logic (save, archive, search, backlinks, export) lives in a framework-agnos
 ## Steps
 - [x] 1. Set up npm project with TypeScript, vitest and a src/core directory; add a failing test for vault init and run it
 - [x] 2. Implement vault init: create vault directory structure (pages/, notes/, index) and a manifest file; test that init is idempotent
-- [ ] 3. Implement page saving: fetch URL, extract readable HTML + assets, write self-contained page file and metadata; test with a local fixture page
+- [x] 3. Implement page saving: fetch URL, extract readable HTML + assets, write self-contained page file and metadata; test with a local fixture page
 - [ ] 4. Implement highlights and notes: store highlight/note entries linked to a page id; test add/list/delete
 - [ ] 5. Implement backlink index: scan vault files and build page->note and note->page links; test graph queries
 - [ ] 6. Implement full-text search across titles, content, highlights and notes; test ranking and filtering
