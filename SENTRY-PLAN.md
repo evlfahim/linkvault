@@ -34,7 +34,7 @@ Core logic (save, archive, search, backlinks, export) lives in a framework-agnos
 - [x] 2. Implement vault init: create vault directory structure (pages/, notes/, index) and a manifest file; test that init is idempotent
 - [x] 3. Implement page saving: fetch URL, extract readable HTML + assets, write self-contained page file and metadata; test with a local fixture page
 - [x] 4. Implement highlights and notes: store highlight/note entries linked to a page id; test add/list/delete
-- [ ] 5. Implement backlink index: scan vault files and build page->note and note->page links; test graph queries
+- [x] 5. Implement backlink index: scan vault files and build page->note and note->page links; test graph queries
 - [ ] 6. Implement full-text search across titles, content, highlights and notes; test ranking and filtering
 - [ ] 7. Implement tagging and collections: assign tags to pages, list pages by tag; test tag filtering
 - [ ] 8. Implement one-click export: render vault to Markdown bundle and PDF/ePub-ready folder; test export output files exist and contain expected content
