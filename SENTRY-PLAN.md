@@ -39,7 +39,7 @@ Core logic (save, archive, search, backlinks, export) lives in a framework-agnos
 - [x] 7. Implement tagging and collections: assign tags to pages, list pages by tag; test tag filtering
 - [x] 8. Implement one-click export: render vault to Markdown bundle and PDF/ePub-ready folder; test export output files exist and contain expected content
 - [x] 9. Implement night/dark reading mode and a local web UI (list, reader, search, graph view) served by a tiny Node server
-- [ ] 10. Implement vault import/export as a portable folder; test round-trip
+- [x] 10. Implement vault import/export as a portable folder; test round-trip
 - [ ] 11. Add browser extension wrapper: content script to save current page, popup to search/open vault, using the same core package
 - [ ] 12. Add Obsidian plugin wrapper: plugin entry importing core, command to save current URL and vault search
 - [ ] 13. Write README with how to run locally, how to use the CLI/UI, and how to build the extension/plugin
