@@ -36,7 +36,7 @@ Core logic (save, archive, search, backlinks, export) lives in a framework-agnos
 - [x] 4. Implement highlights and notes: store highlight/note entries linked to a page id; test add/list/delete
 - [x] 5. Implement backlink index: scan vault files and build page->note and note->page links; test graph queries
 - [x] 6. Implement full-text search across titles, content, highlights and notes; test ranking and filtering
-- [ ] 7. Implement tagging and collections: assign tags to pages, list pages by tag; test tag filtering
+- [x] 7. Implement tagging and collections: assign tags to pages, list pages by tag; test tag filtering
 - [ ] 8. Implement one-click export: render vault to Markdown bundle and PDF/ePub-ready folder; test export output files exist and contain expected content
 - [ ] 9. Implement night/dark reading mode and a local web UI (list, reader, search, graph view) served by a tiny Node server
 - [ ] 10. Implement vault import/export as a portable folder; test round-trip
