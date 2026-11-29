@@ -7,6 +7,7 @@ import { searchVault } from '../core/search.js';
 import { buildBacklinkIndex, getBacklinksForPage } from '../core/backlinks.js';
 import { listEntries, addHighlight, addNote, deleteEntry } from '../core/notes.js';
 import { listTags, addTags } from '../core/tags.js';
+import { savePage } from '../core/save.js';
 import type { PageMetadata } from '../core/save.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -61,6 +62,17 @@ export function createVaultServer(vaultDir: string) {
       // API routes
       if (path === '/api/pages' && req.method === 'GET') {
         return sendJson(res, 200, await listPages(vaultDir));
+      }
+      if (path === '/api/pages' && req.method === 'POST') {
+        const body = JSON.parse(await readBody(req) || '{}') as { url?: string };
+        const url = (body.url ?? '').trim();
+        if (!url) return sendJson(res, 400, { error: 'url required' });
+        try {
+          const { page } = await savePage(vaultDir, url);
+          return sendJson(res, 201, page);
+        } catch (err) {
+          return sendJson(res, 502, { error: err instanceof Error ? err.message : String(err) });
+        }
       }
       const pageMatch = path.match(/^\/api\/pages\/([^/]+)$/);
       if (pageMatch && req.method === 'GET') {

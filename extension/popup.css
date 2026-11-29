@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+body { width: 340px; margin: 0; font-family: system-ui, sans-serif; background: #0f1115; color: #e6e8ee; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 8px; }
+h1 { font-size: 16px; margin: 0; }
+#save-btn { background: #1f6feb; color: #fff; border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 12px; }
+#search { width: calc(100% - 28px); margin: 4px 14px 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid #2a2f3a; background: #171a21; color: inherit; }
+#results { list-style: none; margin: 0; padding: 0 8px 8px; max-height: 320px; overflow-y: auto; }
+#results li { padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+#results li:hover { background: #1c2029; }
+#results .title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#results .meta { font-size: 11px; color: #8b93a3; margin-top: 2px; }
+footer { padding: 8px 14px 12px; border-top: 1px solid #232833; }
+footer a { color: #6ea8fe; font-size: 12px; text-decoration: none; }
+.empty { padding: 16px; text-align: center; color: #8b93a3; font-size: 13px; }
