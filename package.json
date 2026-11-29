@@ -4,10 +4,12 @@
   "description": "Local-first vault for offline reading, highlights and backlinks",
   "main": "dist/core/index.js",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && mkdir -p dist/ui/public && cp -r src/ui/public/. dist/ui/public/",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/server/server.js",
+    "ui": "npm run build && node dist/server/server.js"
   },
   "keywords": [],
   "author": "",
